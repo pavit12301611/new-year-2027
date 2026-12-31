@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Happy New Year 2027 from Pavit. Make a wish card, find the surprises, and send an anonymous secret message." />
+    <meta name="theme-color" content="#1b4d38" />
+    <meta property="og:title" content="Happy New Year 2027" />
+    <meta property="og:description" content="Make a wish card, find the surprises, and send an anonymous secret message." />
+    <meta property="og:type" content="website" />
+    <title>Happy New Year 2027</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="pre">
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="pill brand" href="#top">New Year 2027</a>
+      <nav class="pill navlinks" aria-label="Sections">
+        <a href="#surprises">Surprises</a>
+        <a href="#wishes">Wish card</a>
+        <a href="#secret">Secret</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-year">
+        <p class="eyebrow">Happy New Year, friends</p>
+        <h1 id="hero-year" class="year" aria-live="polite">2026</h1>
+        <p id="hero-sub" class="lede">Shh. Something is about to change. Hold on to your chai.</p>
+
+        <div id="countdown" class="countdown" role="timer" aria-label="Time until 2027">
+          <div class="cd-box"><span data-unit="days">00</span><small>days</small></div>
+          <div class="cd-box"><span data-unit="hours">00</span><small>hours</small></div>
+          <div class="cd-box"><span data-unit="minutes">00</span><small>minutes</small></div>
+          <div class="cd-box"><span data-unit="seconds">00</span><small>seconds</small></div>
+        </div>
+
+        <div class="actions">
+          <button id="preview-btn" class="btn primary" type="button">Watch the 2027 moment</button>
+          <a class="btn" href="#surprises">Find the surprises</a>
+        </div>
+        <p class="scroll-cue" aria-hidden="true">scroll</p>
+      </section>
+
+      <section id="surprises" class="section" aria-labelledby="surprises-title">
+        <p class="kicker">Little surprises</p>
+        <h2 id="surprises-title">Tap around, something always happens.</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🥠</div>
+            <h3>Fortune for 2027</h3>
+            <p>Crack open a fortune for the year ahead.</p>
+            <button id="fortune-btn" class="btn" type="button">Open my fortune</button>
+            <p id="fortune-out" class="fortune" aria-live="polite"></p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎉</div>
+            <h3>Confetti cannon</h3>
+            <p>One tap and the whole screen celebrates.</p>
+            <button id="confetti-btn" class="btn" type="button">Fire the cannon</button>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✨</div>
+            <h3>Secret combo</h3>
+            <p>Type <kbd>2</kbd> <kbd>0</kbd> <kbd>2</kbd> <kbd>7</kbd> anywhere on this page.</p>
+            <p class="hint">Also: tap the big year seven times.</p>
+          </article>
+        </div>
+        <p id="unlock" class="unlock" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="wishes" class="section" aria-labelledby="wishes-title">
+        <p class="kicker">Wish card maker</p>
+        <h2 id="wishes-title">Write a wish. Send it to someone.</h2>
+        <div class="wish-layout">
+          <form id="wish-form" class="panel" autocomplete="off">
+            <label>
+              To
+              <input id="wish-to" name="to" maxlength="24" placeholder="Your friend's name" value="Friend" />
+            </label>
+            <label>
+              From
+              <input id="wish-from" name="from" maxlength="24" placeholder="Your name (optional)" />
+            </label>
+            <label>
+              Wish
+              <textarea id="wish-text" name="wish" maxlength="140" rows="3">May your 2027 be full of good chai, good friends and good luck.</textarea>
+            </label>
+            <fieldset>
+              <legend>Style</legend>
+              <label class="swatch"><input type="radio" name="style" value="gold" checked /><span class="sw sw-gold"></span>Midnight gold</label>
+              <label class="swatch"><input type="radio" name="style" value="pink" /><span class="sw sw-pink"></span>Pink bloom</label>
+              <label class="swatch"><input type="radio" name="style" value="lime" /><span class="sw sw-lime"></span>Lime lantern</label>
+            </fieldset>
+            <div class="actions">
+              <button id="wish-download" class="btn primary" type="button">Download PNG</button>
+              <a id="wish-whatsapp" class="btn" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+            </div>
+          </form>
+          <div class="preview-wrap">
+            <canvas id="wish-canvas" width="1080" height="1350" aria-label="Wish card preview"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section id="secret" class="section" aria-labelledby="secret-title">
+        <p class="kicker">Anonymous</p>
+        <h2 id="secret-title">Send a secret message.</h2>
+        <p class="muted">No name, no login. Write whatever you want to say, and only the owner reads it.</p>
+        <form id="secret-form" class="panel secret-form" novalidate>
+          <label>
+            Your secret message
+            <textarea id="secret-text" name="message" maxlength="500" rows="5" required placeholder="Type it here. Nobody will know it was you."></textarea>
+          </label>
+          <div class="secret-meta">
+            <span id="secret-count">0 / 500</span>
+          </div>
+          <!-- honeypot: real visitors never see or fill this -->
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="actions">
+            <button id="secret-send" class="btn primary" type="submit">Send anonymously</button>
+          </div>
+          <p id="secret-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <p class="footer-line">Made with love in Bareilly, India.</p>
+        <a class="ig" href="https://www.instagram.com/pavitsingh1611" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+          </svg>
+          Follow @pavitsingh1611 on Instagram
+        </a>
+      </footer>
+    </main>
+
+    <div id="transition" class="transition" aria-hidden="true">
+      <div class="transition-text">
+        <p class="transition-kicker">Midnight</p>
+        <h2>Welcome to 2027</h2>
+        <p>Happy New Year, everyone.</p>
+        <button id="transition-close" class="btn primary" type="button">Continue</button>
+      </div>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
