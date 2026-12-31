@@ -439,6 +439,7 @@ const mkAtlas=()=>{
     g.font=`700 10px system-ui, sans-serif`;g.fillStyle=`rgba(246,239,224,.62)`;
     g.fillText(`happy new year 2027`,x0+CS2/2,y0+CS2-34);
   }
+  window.__ctx=g;window.__ATN=N;
   try{const d=g.getImageData(0,0,N,N).data;let c1=0;for(let i=0;i<d.length;i+=64){if(d[i]>205&&d[i+1]>200&&d[i+2]>180)c1++}
     const px=g.getImageData(110,110,1,1).data;
     window.__TXT=c1;window.__C0=px[0]+`,`+px[1]+`,`+px[2];}catch(e){window.__TXT=`err`}
@@ -447,8 +448,14 @@ const mkAtlas=()=>{
 const texA=ag();window.__texA=texA;texA.image=mkAtlas();texA.colorSpace=se;texA.minFilter=T;texA.magFilter=w;texA.needsUpdate=!0;
 const atlasImg=new Image();atlasImg.decoding=`async`;atlasImg.onload=()=>{texA.image=atlasImg;texA.needsUpdate=!0};atlasImg.src=ATLSRC;
 let S=Array.from({length:rg+1},()=>texA),C=new Float32Array(rg+1);S[rg]=function(){let t=document.createElement(`canvas`);t.width=t.height=2;let n=t.getContext(`2d`);n.fillStyle=`#0d2a1f`;n.fillRect(0,0,2,2);let r=new a(t);return r.colorSpace=se,r.minFilter=T,r.magFilter=w,r}(),C.fill(1);try{window.__U0=C[0]+`/`+S.length;
-  var _d=document.getElementById(`build-tag`);
-  if(_d)_d.textContent=`D txt=`+window.__TXT+` c0=`+window.__C0+` u0=`+window.__U0+` img=`+(texA.image?(texA.image.width||`?`):`no`);
+  var _d=document.getElementById(`build-tag`),chk=[];
+  try{var _g=window.__ctx,_N=window.__ATN;
+    for(var _t=0;_t<rg;_t++){var _gx=_t%4,_gy=(_t-_gx)/4;
+      var _u=_gx*CQ+INS+.5*(CQ-2*INS), _v=1-(_gy+1)*CQ+INS+.5*(CQ-2*INS);
+      var _p=_g.getImageData(Math.round(_u*_N),Math.round((1-_v)*_N),1,1).data;
+      chk.push(_p[0]+``);}
+  }catch(_ce){chk.push(`e`)}
+  if(_d)_d.textContent=`D txt=`+window.__TXT+` u0=`+window.__U0+` img=`+(texA.image?(texA.image.width||`?`):`no`)+` chk=`+chk.join(`,`);
 }catch(_e){var _d2=document.getElementById(`build-tag`);if(_d2)_d2.textContent=`D err `+_e.message}let D={...Z,uCo:{value:C},uVong:{value:0},tNet:{value:null},...Object.fromEntries(S.map((e,t)=>[`g`+t,{value:e}]))},O=`vec2 lechTay(vec2 p, float hat){ float a = (fract(hat * 3.77) - .5) * .028, c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
     float venh(vec2 k, float hat){ float x = abs(k.x); return x * x * x * (k.y < 0. ? 1. : .25) * (.025 + .075 * fract(hat * 7.31)); }                                 // k: -1..1 trên tấm ảnh`,A=new F({glslVersion:g,side:f,uniforms:D,vertexShader:`${Q}
       in vec4 aO, aUV, aNet; in vec2 aT; in vec3 aM, aDong; uniform float uVong; ${O}
