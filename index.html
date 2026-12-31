@@ -446,7 +446,10 @@ const mkAtlas=()=>{
 };
 const texA=ag();window.__texA=texA;texA.image=mkAtlas();texA.colorSpace=se;texA.minFilter=T;texA.magFilter=w;texA.needsUpdate=!0;
 const atlasImg=new Image();atlasImg.decoding=`async`;atlasImg.onload=()=>{texA.image=atlasImg;texA.needsUpdate=!0};atlasImg.src=ATLSRC;
-let S=Array.from({length:rg+1},()=>texA),C=new Float32Array(rg+1);S[rg]=function(){let t=document.createElement(`canvas`);t.width=t.height=2;let n=t.getContext(`2d`);n.fillStyle=`#0d2a1f`;n.fillRect(0,0,2,2);let r=new a(t);return r.colorSpace=se,r.minFilter=T,r.magFilter=w,r}(),C.fill(1);try{window.__U0=C[0]+`/`+S.length}catch(e){}let D={...Z,uCo:{value:C},uVong:{value:0},tNet:{value:null},...Object.fromEntries(S.map((e,t)=>[`g`+t,{value:e}]))},O=`vec2 lechTay(vec2 p, float hat){ float a = (fract(hat * 3.77) - .5) * .028, c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
+let S=Array.from({length:rg+1},()=>texA),C=new Float32Array(rg+1);S[rg]=function(){let t=document.createElement(`canvas`);t.width=t.height=2;let n=t.getContext(`2d`);n.fillStyle=`#0d2a1f`;n.fillRect(0,0,2,2);let r=new a(t);return r.colorSpace=se,r.minFilter=T,r.magFilter=w,r}(),C.fill(1);try{window.__U0=C[0]+`/`+S.length;
+  var _d=document.getElementById(`build-tag`);
+  if(_d)_d.textContent=`D txt=`+window.__TXT+` c0=`+window.__C0+` u0=`+window.__U0+` img=`+(texA.image?(texA.image.width||`?`):`no`);
+}catch(_e){var _d2=document.getElementById(`build-tag`);if(_d2)_d2.textContent=`D err `+_e.message}let D={...Z,uCo:{value:C},uVong:{value:0},tNet:{value:null},...Object.fromEntries(S.map((e,t)=>[`g`+t,{value:e}]))},O=`vec2 lechTay(vec2 p, float hat){ float a = (fract(hat * 3.77) - .5) * .028, c = cos(a), s = sin(a); return vec2(c * p.x - s * p.y, s * p.x + c * p.y); }
     float venh(vec2 k, float hat){ float x = abs(k.x); return x * x * x * (k.y < 0. ? 1. : .25) * (.025 + .075 * fract(hat * 7.31)); }                                 // k: -1..1 trên tấm ảnh`,A=new F({glslVersion:g,side:f,uniforms:D,vertexShader:`${Q}
       in vec4 aO, aUV, aNet; in vec2 aT; in vec3 aM, aDong; uniform float uVong; ${O}
       out vec2 vP, vBong; out float vY, vG, vX; out vec3 vSoi; flat out vec4 vUV, vC, vNet; flat out vec3 vM; flat out float vNang, vHien;
