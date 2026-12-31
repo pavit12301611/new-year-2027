@@ -8,7 +8,7 @@ export const INSTAGRAM_URL = "https://www.instagram.com/pavitsingh1611";
 /**
  * Supabase project for the anonymous secret messages.
  * The publishable key is designed to ship to the browser; the table only allows INSERT
- * for anonymous visitors (see supabase/migrations), so nobody can read the messages here.
+ * for anonymous visitors (see supabase/migrations/), so nobody can read the messages here.
  */
 export const SUPABASE_URL = "https://spsxwxxlkjhwariumzfu.supabase.co";
 export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_e-NML1wq6NBPt8zpswOeFQ_TzGwDqIm";
