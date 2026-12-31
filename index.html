@@ -711,5 +711,13 @@ setTimeout(function(){var el=document.getElementById(`build-tag`);if(el)el.textC
   <noscript><p class="tem khong-js">This page needs JavaScript to open the banners.</p></noscript>
 
 
+<script>
+window.addEventListener('error',function(e){try{document.getElementById('build-tag').setAttribute('data-err',(e.message||'').slice(0,120))}catch(_){}});
+setTimeout(function(){try{
+  var el=document.getElementById('build-tag');
+  var t=(window.__TXT===undefined?'-':window.__TXT)+'|'+(window.__C0||'-')+'|'+(window.__U0||'-')+'|'+((window.__texA&&window.__texA.image)?'img':'noimg')+'|'+(el.getAttribute('data-err')||'ok');
+  el.textContent='D '+t;
+}catch(e){}},6000);
+</script>
 </body>
 </html>
